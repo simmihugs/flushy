@@ -98,7 +98,7 @@
 	</div>
 	<div class="details">
 		{#if selectedEvent}
-			<DetailsComponent event={selectedEvent} />
+			<DetailsComponent event={selectedEvent} unSelect={() => (selectedEvent = null)} />
 		{/if}
 	</div>
 </div>

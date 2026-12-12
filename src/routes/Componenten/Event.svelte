@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatTime, formatMilliseconds, sendeTag } from './helper';
+	import { formatTime, formatMilliseconds, sendeTag } from '../Helper/helper';
 	let { event, active = false, onSelect } = $props();
 
 	function explainError(e: any) {

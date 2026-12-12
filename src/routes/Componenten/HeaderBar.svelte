@@ -63,28 +63,10 @@
 				</button>
 			</div>
 		{/if}
-		<button class="theme-switch-button" onclick={toggleTheme}>
-			{#if getTheme()}
-				<span title="Switch to Light mode">
-					<Moon size={15} />
-				</span>
-			{:else}
-				<span title="Switch to Dark mode">
-					<Sun size={15} />
-				</span>
-			{/if}
-		</button>
 	</div>
 </header>
 
 <style>
-	.icon-button {
-		background: transparent;
-		cursor: pointer;
-		margin-left: 4px;
-		margin-right: 4px;
-	}
-
 	.red {
 		color: tomato;
 	}
@@ -122,7 +104,7 @@
 
 	.header-bar {
 		width: 100%;
-		height: 50px;
+		height: 30px;
 		display: flex;
 		justify-content: flex-end;
 		align-items: center;
@@ -135,25 +117,6 @@
 		display: flex;
 		align-items: center;
 		gap: 20px;
-	}
-
-	.theme-switch-button {
-		padding: 6px 12px;
-		border-radius: 8px;
-		cursor: pointer;
-
-		background: var(--theme-switch-background);
-		color: var(--theme-switch-color);
-		border: none;
-		transition:
-			border-color 0.25s ease,
-			background-color 0.25s ease;
-
-		box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
-	}
-
-	.theme-switch-button:hover {
-		color: var(--theme-switch-border-hover);
 	}
 
 	.filter-area {
@@ -206,15 +169,15 @@
 		transform: translateX(20px);
 	}
 
-	.tooltip-container {
-		position: relative;
-		display: inline-block;
-	}
+	/* .tooltip-container { */
+	/* 	position: relative; */
+	/* 	display: inline-block; */
+	/* } */
 
-	.tooltip-wrapper {
-		position: relative;
-		display: inline-block;
-	}
+	/* .tooltip-wrapper { */
+	/* 	position: relative; */
+	/* 	display: inline-block; */
+	/* } */
 
 	.popup {
 		position: absolute;
