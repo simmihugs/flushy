@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatTime } from './helper';
+	import { formatTime } from '../Helper/helper';
 	let { item } = $props();
 </script>
 

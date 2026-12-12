@@ -69,7 +69,8 @@
 		font-weight: 500;
 		font-family: inherit;
 		color: #0f0f0f;
-		background-color: #ffffff;
+		background: var(--theme-switch-background);
+		color: var(--theme-switch-color);
 		transition: border-color 0.25s;
 		box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
 		cursor: pointer;
@@ -122,9 +123,8 @@
 	.dropzone {
 		width: 100%;
 		padding: 20px;
-		border: 2px dashed #396cd8;
+		border: 1px dashed var(--mode-inactive-color);
 		border-radius: 12px;
-		background-color: var(--input-bg);
 		color: var(--text-color);
 		display: flex;
 		flex-direction: column;

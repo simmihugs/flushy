@@ -1,10 +1,12 @@
 <script lang="ts">
-	import { ArrowBigLeft, Settings, Database, RefreshCw } from '@lucide/svelte';
+	import { ArrowBigLeft, Settings, Database, RefreshCw, Sun, Moon } from '@lucide/svelte';
 
 	type DbStatus = 'unknown' | 'connected' | 'error';
 	type SyncStatus = 'idle' | 'syncing' | 'synced' | 'error';
 
 	let {
+		toggleTheme,
+		getTheme,
 		showConfigPage = $bindable(false),
 		showDbPage = $bindable(false),
 		dbStatus = 'unknown' as DbStatus,
@@ -35,6 +37,17 @@
 				<Settings size={20} />
 			</button>
 		{/if}
+		<button class="theme-switch-button" onclick={toggleTheme}>
+			{#if getTheme()}
+				<span title="Switch to Light mode">
+					<Moon size={15} />
+				</span>
+			{:else}
+				<span title="Switch to Dark mode">
+					<Sun size={15} />
+				</span>
+			{/if}
+		</button>
 	</div>
 
 	<div class="right">
@@ -171,5 +184,23 @@
 		to {
 			transform: rotate(360deg);
 		}
+	}
+
+	.theme-switch-button {
+		border-radius: 8px;
+		cursor: pointer;
+
+		background: var(--theme-switch-background);
+		color: var(--theme-switch-color);
+		border: none;
+		transition:
+			border-color 0.25s ease,
+			background-color 0.25s ease;
+
+		box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+	}
+
+	.theme-switch-button:hover {
+		color: var(--theme-switch-border-hover);
 	}
 </style>

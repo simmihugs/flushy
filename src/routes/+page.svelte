@@ -1,18 +1,23 @@
 <script lang="ts">
-	import type { PtsFile } from './PtsFile.ts';
-	import type { ConfigFile } from './ConfigFile.ts';
-	import type { Param } from './Param.ts';
+	// tauri imports
 	import { listen } from '@tauri-apps/api/event';
 	import { invoke } from '@tauri-apps/api/core';
 	import { onMount } from 'svelte';
 	import { getCurrentWebview } from '@tauri-apps/api/webview';
 	import { open } from '@tauri-apps/plugin-dialog';
-	import FileView from './FileView.svelte';
-	import Sidebar from './Sidebar.svelte';
-	import HeaderBar from './HeaderBar.svelte';
-	import StatusBar from './StatusBar.svelte';
-	import ConfigPage from './ConfigPage.svelte';
-	import DatabaseView from './DatabaseView.svelte';
+
+	// types
+	import type { PtsFile } from './Types/PtsFile';
+	import type { ConfigFile } from './Types/ConfigFile.ts';
+	import type { Param } from './Types/Param.ts';
+
+	// components
+	import FileView from './Componenten/FileView.svelte';
+	import Sidebar from './Componenten/Sidebar.svelte';
+	import HeaderBar from './Componenten/HeaderBar.svelte';
+	import StatusBar from './Componenten/StatusBar.svelte';
+	import ConfigPage from './Componenten/ConfigPage.svelte';
+	import DatabaseView from './Componenten/DatabaseView.svelte';
 
 	let showConfigPage = $state(false);
 	let showDbPage = $state(false);
@@ -227,6 +232,8 @@
 		</div>
 	{/if}
 	<StatusBar
+		{toggleTheme}
+		{getTheme}
 		bind:showConfigPage
 		bind:showDbPage
 		{dbStatus}
